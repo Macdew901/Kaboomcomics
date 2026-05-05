@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KABOOM! Comics & Manga Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --yellow: #FFE600;
+      --red: #E8001D;
+      --blue: #0057B8;
+      --black: #0A0A0A;
+      --white: #FFFEF0;
+      --green: #007A33;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: var(--white);
+      background-image: radial-gradient(circle, #bbb 2px, transparent 2px);
+      background-size: 18px 18px;
+      font-family: 'Comic Neue', cursive;
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--black);
+      border-bottom: 5px solid var(--yellow);
+      box-shadow: 0 5px 0 var(--red);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+    .logo {
+      font-family: 'Bangers', cursive;
+      font-size: 2.6rem;
+      color: var(--yellow);
+      letter-spacing: 3px;
+      text-shadow: 3px 3px 0 var(--red);
+      padding: 0.5rem 0;
+      animation: logoPulse 3s ease-in-out infinite;
+    }
+    @keyframes logoPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+    .nav-links { display:flex; gap:.3rem; list-style:none; }
+    .nav-links a {
+      font-family:'Bangers',cursive; font-size:1.1rem; letter-spacing:1.5px;
+      color:var(--white); text-decoration:none; padding:.4rem .9rem;
+      border:3px solid transparent; transition:all .2s;
+    }
+    .nav-links a:hover { color:var(--yellow); border-color:var(--yellow); transform:rotate(-2deg); }
+    .nav-cta {
+      font-family:'Bangers',cursive; font-size:1.1rem; letter-spacing:2px;
+      background:var(--yellow); color:var(--black); border:3px solid var(--black);
+      padding:.4rem 1.2rem; cursor:pointer; box-shadow:4px 4px 0 var(--red);
+      text-decoration:none; transition:all .15s;
+    }
+    .nav-cta:hover { transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--red); }
+
+    /* HERO */
+    .hero {
+      background: var(--red);
+      border-bottom: 8px solid var(--black);
+      padding: 3.5rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content:'';position:absolute;inset:0;
+      background-image:repeating-linear-gradient(45deg,rgba(0,0,0,0.06) 0,rgba(0,0,0,0.06) 2px,transparent 2px,transparent 14px);
+    }
+    .hero-inner { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1.2fr 1fr; gap:3rem; align-items:center; }
+    .hero-badge {
+      display:inline-block; background:var(--yellow); color:var(--black);
+      font-family:'Bangers',cursive; font-size:.95rem; letter-spacing:2px;
+      padding:.2rem .8rem; border:3px solid var(--black); transform:rotate(-2deg);
+      margin-bottom:1.2rem; box-shadow:3px 3px 0 var(--black);
+    }
+    .hero h1 { font-family:'Bangers',cursive; font-size:5.5rem; line-height:.95; color:var(--white); text-shadow:5px 5px 0 var(--black); letter-spacing:4px; }
+    .hero h1 span { color:var(--yellow); display:block; }
+    .hero-sub { font-size:1.1rem; color:var(--white); margin:1.5rem 0 2rem; border-left:5px solid var(--yellow); padding-left:1rem; font-weight:700; }
+    .btn { font-family:'Bangers',cursive; font-size:1.4rem; letter-spacing:2px; background:var(--yellow); color:var(--black); border:4px solid var(--black); padding:.55rem 1.8rem; cursor:pointer; box-shadow:6px 6px 0 var(--black); transition:all .15s; display:inline-block; text-decoration:none; }
+    .btn:hover { transform:translate(-3px,-3px); box-shadow:9px 9px 0 var(--black); }
+    .btn.outline { background:transparent; color:var(--white); border-color:var(--white); box-shadow:6px 6px 0 rgba(0,0,0,0.4); }
+    .kaboom-starburst { width:300px;height:300px; background:var(--yellow); display:flex;align-items:center;justify-content:center; clip-path:polygon(50% 0%,61% 20%,85% 15%,75% 35%,100% 40%,80% 55%,95% 75%,72% 72%,70% 100%,50% 82%,30% 100%,28% 72%,5% 75%,20% 55%,0% 40%,25% 35%,15% 15%,39% 20%); animation:spin 14s linear infinite; margin:0 auto; border:4px solid var(--black); }
+    @keyframes spin { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+    .kaboom-text { font-family:'Bangers',cursive; font-size:3.5rem; color:var(--red); text-shadow:3px 3px 0 var(--black); letter-spacing:4px; animation:cspin 14s linear infinite; text-align:center; line-height:1; }
+    @keyframes cspin { from{transform:rotate(0)} to{transform:rotate(-360deg)} }
+
+    /* AI SEARCH */
+    .search-section {
+      background: var(--black); border-bottom:8px solid var(--yellow);
+      padding: 3.5rem 2rem;
+    }
+    .search-section h2 { font-family:'Bangers',cursive; font-size:2.8rem; letter-spacing:3px; color:var(--yellow); text-shadow:3px 3px 0 var(--red); text-align:center; margin-bottom:.3rem; }
+    .search-section p { color:rgba(255,255,255,0.7); text-align:center; margin-bottom:2rem; font-weight:700; }
+    .search-box {
+      max-width:700px; margin:0 auto;
+      display:flex; gap:0;
+      border:4px solid var(--yellow);
+      box-shadow:8px 8px 0 var(--red);
+    }
+    .search-box input {
+      flex:1; padding:.9rem 1.4rem; font-family:'Comic Neue',cursive; font-size:1.05rem; font-weight:700;
+      border:none; background:var(--white); outline:none; color:var(--black);
+    }
+    .search-box button {
+      font-family:'Bangers',cursive; font-size:1.3rem; letter-spacing:2px;
+      background:var(--yellow); color:var(--black); border:none;
+      padding:.9rem 1.8rem; cursor:pointer; white-space:nowrap; transition:all .2s;
+    }
+    .search-box button:hover { background:var(--red); color:var(--white); }
+    #search-result {
+      max-width:700px; margin:1.5rem auto 0;
+      display:none;
+    }
+    .result-card {
+      background:var(--white); border:4px solid var(--yellow);
+      padding:1.5rem; box-shadow:8px 8px 0 var(--red);
+      position:relative; overflow:hidden;
+    }
+    .result-card::before {
+      content:''; position:absolute; top:0;left:0; width:6px; height:100%;
+      background:var(--red);
+    }
+    .result-title { font-family:'Bangers',cursive; font-size:1.6rem; letter-spacing:2px; margin-bottom:.5rem; color:var(--black); }
+    .result-desc { font-size:.95rem; line-height:1.6; margin-bottom:1.2rem; color:#333; }
+    .result-links { display:flex; flex-wrap:wrap; gap:.7rem; }
+    .result-link {
+      font-family:'Bangers',cursive; font-size:1rem; letter-spacing:1.5px;
+      padding:.35rem 1rem; border:3px solid var(--black); text-decoration:none;
+      box-shadow:3px 3px 0 var(--black); transition:all .15s; display:inline-flex; align-items:center; gap:.4rem;
+    }
+    .result-link:hover { transform:translate(-2px,-2px); box-shadow:5px 5px 0 var(--black); }
+    .rl-marvel { background:#E8001D; color:#fff; }
+    .rl-dc { background:#0057B8; color:#fff; }
+    .rl-manga { background:#FF6B00; color:#fff; }
+    .rl-free { background:#007A33; color:#fff; }
+    .rl-webtoon { background:#00D564; color:#000; }
+    .rl-viz { background:#FF0000; color:#fff; }
+    .rl-comixology { background:#1A1A2E; color:#fff; }
+    .rl-default { background:var(--yellow); color:#000; }
+    .search-loading { color:var(--yellow); font-family:'Bangers',cursive; font-size:1.4rem; letter-spacing:2px; text-align:center; padding:1rem; display:none; }
+
+    /* SECTION */
+    .section-title { font-family:'Bangers',cursive; font-size:3rem; letter-spacing:3px; text-align:center; color:var(--black); text-shadow:4px 4px 0 var(--red); }
+    .section-underline { width:80px;height:7px; background:var(--yellow); border:3px solid var(--black); margin:.4rem auto 3rem; }
+
+    /* PLATFORMS */
+    .platforms-section { padding:5rem 2rem; max-width:1200px; margin:0 auto; }
+    .platforms-tabs { display:flex; justify-content:center; gap:.5rem; margin-bottom:3rem; flex-wrap:wrap; }
+    .ptab {
+      font-family:'Bangers',cursive; font-size:1.1rem; letter-spacing:1.5px;
+      padding:.4rem 1.3rem; border:3px solid var(--black); background:var(--white);
+      cursor:pointer; box-shadow:4px 4px 0 var(--black); transition:all .15s;
+    }
+    .ptab.active, .ptab:hover { background:var(--black); color:var(--yellow); transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--red); }
+    .platforms-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:2rem; }
+    .platform-card {
+      border:4px solid var(--black); background:var(--white);
+      box-shadow:8px 8px 0 var(--black); overflow:hidden; transition:all .2s;
+      display:flex; flex-direction:column;
+    }
+    .platform-card:hover { transform:translate(-4px,-4px); box-shadow:12px 12px 0 var(--black); }
+    .pc-header {
+      padding:1.5rem; color:var(--white);
+      display:flex; align-items:center; gap:1rem;
+      border-bottom:4px solid var(--black);
+    }
+    .pc-icon { font-size:2.5rem; }
+    .pc-name { font-family:'Bangers',cursive; font-size:1.7rem; letter-spacing:2px; }
+    .pc-sub { font-size:.8rem; opacity:.85; font-weight:700; letter-spacing:1px; }
+    .pc-body { padding:1.2rem; flex:1; display:flex; flex-direction:column; }
+    .pc-desc { font-size:.9rem; line-height:1.6; color:#333; margin-bottom:1rem; flex:1; }
+    .pc-tags { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:1rem; }
+    .tag {
+      font-family:'Bangers',cursive; font-size:.8rem; letter-spacing:1px;
+      padding:.15rem .6rem; border:2px solid var(--black); background:var(--yellow);
+    }
+    .tag.free { background:#007A33; color:#fff; }
+    .tag.paid { background:#555; color:#fff; }
+    .tag.trial { background:var(--blue); color:#fff; }
+    .pc-link {
+      font-family:'Bangers',cursive; font-size:1.1rem; letter-spacing:1.5px;
+      display:block; text-align:center; padding:.5rem; border:3px solid var(--black);
+      text-decoration:none; color:var(--black); background:var(--yellow);
+      box-shadow:4px 4px 0 var(--black); transition:all .15s; margin-top:auto;
+    }
+    .pc-link:hover { transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--black); background:var(--red); color:var(--white); }
+
+    /* POPULAR SERIES */
+    .series-section { padding:5rem 2rem; background:var(--blue); border-top:8px solid var(--black); border-bottom:8px solid var(--black); position:relative; }
+    .series-section::before { content:'';position:absolute;inset:0; background-image:repeating-linear-gradient(90deg,rgba(255,255,255,0.04) 0,rgba(255,255,255,0.04) 2px,transparent 2px,transparent 28px); }
+    .series-section .section-title { color:var(--yellow); text-shadow:4px 4px 0 rgba(0,0,0,0.5); }
+    .series-grid { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1.5rem; }
+    .series-card {
+      background:var(--white); border:4px solid var(--black);
+      box-shadow:6px 6px 0 var(--black); overflow:hidden; cursor:pointer;
+      transition:all .2s; position:relative;
+    }
+    .series-card:nth-child(odd){transform:rotate(-.8deg)}
+    .series-card:nth-child(even){transform:rotate(.6deg)}
+    .series-card:hover { transform:rotate(0) translate(-4px,-4px) !important; box-shadow:10px 10px 0 var(--black); }
+    .sc-cover {
+      width:100%; aspect-ratio:2/3; display:flex; flex-direction:column;
+      align-items:center; justify-content:center; position:relative; overflow:hidden;
+    }
+    .sc-emoji { font-size:4rem; margin-bottom:.5rem; z-index:1; }
+    .sc-name { font-family:'Bangers',cursive; font-size:1.5rem; letter-spacing:2px; color:var(--yellow); text-shadow:2px 2px 0 var(--black); text-align:center; padding:0 .5rem; z-index:1; }
+    .sc-type { font-size:.75rem; color:rgba(255,255,255,0.8); font-weight:700; z-index:1; letter-spacing:1px; margin-top:.3rem; }
+    .sc-badge { position:absolute;top:8px;right:8px; background:var(--yellow); color:var(--black); font-family:'Bangers',cursive; font-size:.8rem; letter-spacing:1px; padding:.1rem .5rem; border:2px solid var(--black); transform:rotate(8deg); z-index:2; }
+    .sc-info { padding:.8rem; border-top:3px solid var(--black); }
+    .sc-title { font-family:'Bangers',cursive; font-size:1.1rem; letter-spacing:1px; }
+    .sc-platform { font-size:.75rem; color:var(--red); font-weight:700; }
+
+    /* MANGA SPOTLIGHT */
+    .manga-section { padding:5rem 2rem; max-width:1200px; margin:0 auto; }
+    .manga-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:2rem; }
+    .manga-card {
+      border:4px solid var(--black); background:var(--white);
+      box-shadow:8px 8px 0 var(--black); overflow:hidden; transition:all .2s;
+      position:relative;
+    }
+    .manga-card:hover { transform:translate(-4px,-4px); box-shadow:12px 12px 0 var(--black); }
+    .mc-cover { width:100%; aspect-ratio:2/3; display:flex;flex-direction:column;align-items:center;justify-content:center; position:relative; }
+    .mc-genre { position:absolute;bottom:0;left:0;right:0; background:rgba(0,0,0,.7); color:var(--yellow); font-family:'Bangers',cursive; font-size:.9rem; letter-spacing:2px; text-align:center; padding:.3rem; }
+    .mc-info { padding:1rem; border-top:4px solid var(--black); }
+    .mc-title { font-family:'Bangers',cursive; font-size:1.3rem; letter-spacing:2px; margin-bottom:.3rem; }
+    .mc-meta { display:flex; justify-content:space-between; font-size:.8rem; color:#555; }
+    .mc-read { font-family:'Bangers',cursive; font-size:.95rem; letter-spacing:1px; display:block; text-align:center; margin-top:.8rem; padding:.4rem; border:3px solid var(--black); text-decoration:none; color:var(--black); background:var(--yellow); box-shadow:3px 3px 0 var(--black); transition:all .15s; }
+    .mc-read:hover { background:var(--red); color:var(--white); transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--black); }
+
+    /* HOW IT WORKS */
+    .how-section { padding:5rem 2rem; background:var(--yellow); border-top:8px solid var(--black); border-bottom:8px solid var(--black); }
+    .steps { max-width:900px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+    .step { text-align:center; }
+    .step-num { width:70px;height:70px; background:var(--black); color:var(--yellow); font-family:'Bangers',cursive; font-size:2.5rem; display:flex;align-items:center;justify-content:center; margin:0 auto 1rem; border:4px solid var(--black); box-shadow:5px 5px 0 var(--red); }
+    .step h3 { font-family:'Bangers',cursive; font-size:1.5rem; letter-spacing:2px; margin-bottom:.5rem; }
+    .step p { font-size:.9rem; line-height:1.6; font-weight:700; }
+
+    /* FOOTER */
+    footer { background:var(--black); border-top:6px solid var(--red); padding:2rem; text-align:center; }
+    .footer-logo { font-family:'Bangers',cursive; font-size:2rem; color:var(--yellow); letter-spacing:3px; text-shadow:2px 2px 0 var(--red); margin-bottom:.5rem; }
+    .footer-links { display:flex; justify-content:center; gap:2rem; margin:1.2rem 0; flex-wrap:wrap; }
+    .footer-links a { color:rgba(255,255,255,0.55); text-decoration:none; font-size:.85rem; font-weight:700; letter-spacing:1px; transition:color .2s; }
+    .footer-links a:hover { color:var(--yellow); }
+    .footer-copy { color:rgba(255,255,255,0.2); font-size:.75rem; }
+
+    @media(max-width:768px){
+      .hero-inner{grid-template-columns:1fr}
+      .hero h1{font-size:3.5rem}
+      .kaboom-starburst{width:200px;height:200px}
+      .kaboom-text{font-size:2.2rem}
+      .nav-links{display:none}
+      .steps{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">KABOOM!</div>
+  <ul class="nav-links">
+    <li><a href="#search-section">🔍 Find a Comic</a></li>
+    <li><a href="#platforms">📚 Platforms</a></li>
+    <li><a href="#series">⚡ Popular</a></li>
+    <li><a href="#manga">🇯🇵 Manga</a></li>
+  </ul>
+  <a href="#search-section" class="nav-cta">FIND MY COMIC →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">★ YOUR UNIVERSE OF COMICS & MANGA ★</div>
+      <h1>READ ANY COMIC <span>ANYWHERE</span></h1>
+      <p class="hero-sub">Search any comic or manga and we'll find exactly where to read it — free, legal, and instant.</p>
+      <a href="#search-section" class="btn">FIND MY COMIC →</a>
+      &nbsp;
+      <a href="#platforms" class="btn outline">BROWSE PLATFORMS</a>
+    </div>
+    <div>
+      <div class="kaboom-starburst">
+        <div class="kaboom-text">KA<br>BOOM!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI SEARCH -->
+<section class="search-section" id="search-section">
+  <h2>🔍 FIND YOUR COMIC OR MANGA</h2>
+  <p>Type any title — we'll find where to read it right now</p>
+  <div class="search-box">
+    <input type="text" id="search-input" placeholder="e.g. One Piece, Batman, Naruto, Spider-Man..." />
+    <button onclick="searchComic()">SEARCH!</button>
+  </div>
+  <div id="search-loading" class="search-loading">⚡ SEARCHING THE MULTIVERSE... ⚡</div>
+  <div id="search-result"></div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="platforms-section" id="platforms">
+  <h2 class="section-title">READING PLATFORMS</h2>
+  <div class="section-underline"></div>
+  <div class="platforms-tabs">
+    <button class="ptab active" onclick="filterPlatforms('all',this)">ALL</button>
+    <button class="ptab" onclick="filterPlatforms('comics',this)">COMICS</button>
+    <button class="ptab" onclick="filterPlatforms('manga',this)">MANGA</button>
+    <button class="ptab" onclick="filterPlatforms('free',this)">FREE</button>
+    <button class="ptab" onclick="filterPlatforms('webtoon',this)">WEBTOON</button>
+  </div>
+  <div class="platforms-grid" id="platforms-grid">
+
+    <div class="platform-card" data-cat="comics">
+      <div class="pc-header" style="background:#E8001D">
+        <div class="pc-icon">🦸</div>
+        <div><div class="pc-name">MARVEL UNLIMITED</div><div class="pc-sub">30,000+ Marvel Comics</div></div>
+      </div>
+      <div class="pc-body">
+        <p class="pc-desc">The ultimate Marvel comics subscription. Access Spider-Man, X-Men, Avengers, and every major Marvel series. Free first issues & 7-day trial.</p>
+        <div class="pc-tags"><span class="tag trial">7-DAY FREE TRIAL</span><span class="tag paid">$9.99/mo</span><span class="tag">30,000+ ISSUES</span></div>
+        <a href="https://www.marvel.com/unlimited" target="_blank" class="pc-link">READ ON MARVEL →</a>
+      </div>
+    </div>
+
+    <div class="platform-card" data-cat="comics">
+      <div class="pc-header" style="background:#0057B8">
+        <div class="pc-icon">🦇</div>
+        <div><div class="pc-name">DC UNIVERSE INFINITE</div><div class="pc-sub">Thousands of DC Comics</div></div>
+      </div>
+      <div class="pc-body">
+        <p class="pc-desc">Batman, Superman, Wonder Woman — DC's official platform with rotating free issues, guided reading lists, and the full DC archive.</p>
+        <div class="pc-tags"><span class="tag free">FREE ISSUES</span><span class="tag paid">$7.99/mo</span><span class="tag">DC OFFICIAL</span></div>
+        <a href="https://www.dcuniverseinfinite.com" target="_blank" class="pc-link">READ ON DC →</a>
+      </div>
+    </div>
+
+    <div class="platform-card" data-cat="manga">
+      <div class="pc-header" style="background:#FF6B00">
+        <div class="pc-icon">⛩️</div>
+        <div><div class="pc-name">MANGA PLUS</div><div class="pc-sub">Official Shueisha Manga</div></div>
+      </div>
+      <div class="pc-body">
+        <p class="pc-desc">Official platform by Shueisha. Read One Piece, Jujutsu Kaisen, My Hero Academia same-day as Japan. Latest & first 3 chapters always free.</p>
+        <div class="pc-tags"><span class="tag free">FREE</span><span class="tag">SIMULPUB</span><span class="tag">OFFICIAL</span></div>
+        <a href="https://mangaplus.shueisha.co.jp" target="_blank" class="pc-link">READ ON MANGA PLUS →</a>
+      </div>
+    </div>
+
+    <div class="platform-card" data-cat="manga">
+      <div class="pc-header" style="background:#CC0000">
+        <div class="pc-icon">📖</div>
+        <div><div class="pc-name">VIZ MEDIA</div><div class="pc-sub">10,000+ Manga Chapters</div></div>
+      </div>
+      <div class="pc-body">
+        <p class="pc-desc">Official English manga from Shonen Jump. Naruto, Bleach, One-Punch Man, Dragon Ball. Free previews — full library for $1.99/mo.</p>
+        <div class="pc-tags"><span class="tag free">FREE PREVIEWS</span><span class="tag paid">$1.99/mo</span><span class="tag">OFFICIAL</span></div>
+        <a href="https://www.viz.com" target="_blank" class="pc-link">READ ON VIZ →</a>
+      </div>
+    </div>
+
+    <div class="platform-card" data-cat="manga free">
+      <div class="pc-header" style="background:#6B21A8">
+        <div class="pc-icon">🌸</div>
+        <div><div class="pc-name">COMIC WALKER</div><div class="pc-sub">Free Kadokawa Manga</div></div>
+      </div>
+      <div class="pc-body">
+        <p class="pc-desc">Operated by Kadokawa Publishing. Hundreds of free titles in Japanese and English. No subscription, no paywall — just read.</p>
+        <div class="pc-tags"><span class="tag free">100% FREE</span><span class="tag">NO LOGIN NEEDED</span><span class="tag">KADOKAWA</span></div>
+        <a href="https://comic-walker.com" target="_blank" class="pc-link">READ ON COMIC WALKER →</a>
+      </div>
+    </div>
+
+    <div class="platform-card" data-cat="webtoon free">
+      <div class="pc-header" style="background:#00D564">
+        <div class="pc-icon">📱</div>
+        <div><div class="pc-name">WEBTOON</div><div class="pc-sub">Vertical Scroll Comics</div></div>
+      </div>
+      <div class="pc-body">
+        <p class="pc-desc">The biggest platform for vertical webcomics. Thousands of series — romance, fantasy, horror, action — mostly free with new episodes weekly.</p>
+        <div class="pc-tags"><span class="tag free">MOSTLY FREE</span><span class="tag">MOBILE-FIRST</span><span class="tag">HUGE LIBRARY</span></div>
+        <a href="https://www.webtoons.com" target="_blank" class="pc-link">READ ON WEBTOON →</a>
+      </div>
+    </div>
+
+    <div class="platform-card" data-cat="comics free">
+      <div class="pc-header" style="background:#1A1A2E">
+        <div class="pc-icon">📦</div>
+        <div><div class="pc-name">COMIXOLOGY</div><div class="pc-sub">Amazon's Comics Hub</div></div>
+      </div>
+      <div class="pc-body">
+        <p class="pc-desc">Amazon's integrated comics reader. 100,000+ comics — Marvel, DC, Image, Dark Horse. Free first issues + Unlimited plan for deep readers.</p>
+        <div class="pc-tags"><span class="tag free">FREE ISSUES</span><span class="tag paid">$5.99/mo</span><span class="tag">100K+ COMICS</span></div>
+        <a href="https://www.amazon.com/kindle-dbs/comics-store/home" target="_blank" class="pc-link">READ ON COMIXOLOGY →</a>
+      </div>
+    </div>
+
+    <div class="platform-card" data-cat="comics free">
+      <div class="pc-header" style="background:#007A33">
+        <div class="pc-icon">🏛️</div>
+        <div><div class="pc-name">HOOPLA</div><div class="pc-sub">Free with Library Card</div></div>
+      </div>
+      <div class="pc-body">
+        <p class="pc-desc">Completely free through your public library. Thousands of Marvel, DC, and indie comics. Just need a library card — no cost at all.</p>
+        <div class="pc-tags"><span class="tag free">TOTALLY FREE</span><span class="tag">LIBRARY CARD</span><span class="tag">DC + MARVEL</span></div>
+        <a href="https://www.hoopladigital.com" target="_blank" class="pc-link">READ ON HOOPLA →</a>
+      </div>
+    </div>
+
+    <div class="platform-card" data-cat="comics free">
+      <div class="pc-header" style="background:#8B4513">
+        <div class="pc-icon">📜</div>
+        <div><div class="pc-name">DARK HORSE COMICS</div><div class="pc-sub">Hellboy, Umbrella Academy & More</div></div>
+      </div>
+      <div class="pc-body">
+        <p class="pc-desc">Extensive free section including Hellboy, The Umbrella Academy, Stranger Things, and Overwatch. Purchase singles from $1.99.</p>
+        <div class="pc-tags"><span class="tag free">FREE SECTION</span><span class="tag">INDIE COMICS</span><span class="tag">NO SUBSCRIPTION</span></div>
+        <a href="https://www.darkhorse.com/Comics" target="_blank" class="pc-link">READ ON DARK HORSE →</a>
+      </div>
+    </div>
+
+    <div class="platform-card" data-cat="webtoon free">
+      <div class="pc-header" style="background:#FF4F58">
+        <div class="pc-icon">✏️</div>
+        <div><div class="pc-name">TAPAS</div><div class="pc-sub">Indie Comics & Novels</div></div>
+      </div>
+      <div class="pc-body">
+        <p class="pc-desc">Great for indie webcomics and graphic novels. Huge variety of genres — romance, BL, fantasy, slice-of-life. Many series free to start.</p>
+        <div class="pc-tags"><span class="tag free">FREE TO START</span><span class="tag">INDIE</span><span class="tag">MOBILE-READY</span></div>
+        <a href="https://tapas.io" target="_blank" class="pc-link">READ ON TAPAS →</a>
+      </div>
+    </div>
+
+    <div class="platform-card" data-cat="comics free">
+      <div class="pc-header" style="background:#555">
+        <div class="pc-icon">🏛️</div>
+        <div><div class="pc-name">COMIC BOOK PLUS</div><div class="pc-sub">Golden Age Free Comics</div></div>
+      </div>
+      <div class="pc-body">
+        <p class="pc-desc">Thousands of public-domain Golden Age and Silver Age comics. Classic superhero origins, pulp, western, horror — all completely free, forever.</p>
+        <div class="pc-tags"><span class="tag free">100% FREE</span><span class="tag">PUBLIC DOMAIN</span><span class="tag">GOLDEN AGE</span></div>
+        <a href="https://comicbookplus.com" target="_blank" class="pc-link">READ FREE CLASSICS →</a>
+      </div>
+    </div>
+
+    <div class="platform-card" data-cat="manga free">
+      <div class="pc-header" style="background:#C0392B">
+        <div class="pc-icon">⚡</div>
+        <div><div class="pc-name">SHONEN JUMP APP</div><div class="pc-sub">Same Day as Japan</div></div>
+      </div>
+      <div class="pc-body">
+        <p class="pc-desc">Read the latest Shonen Jump chapters the same day they drop in Japan. $1.99/mo unlocks 10,000+ chapters from the full Jump archive.</p>
+        <div class="pc-tags"><span class="tag trial">FIRST CHAPTERS FREE</span><span class="tag paid">$1.99/mo</span><span class="tag">SIMULPUB</span></div>
+        <a href="https://www.viz.com/shonenjump" target="_blank" class="pc-link">READ SHONEN JUMP →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- POPULAR SERIES -->
+<section class="series-section" id="series">
+  <h2 class="section-title">POPULAR SERIES</h2>
+  <div class="section-underline" style="background:var(--red);border-color:var(--yellow)"></div>
+  <div class="series-grid">
+
+    <div class="series-card" onclick="presearch('Spider-Man')">
+      <div class="sc-cover" style="background:linear-gradient(135deg,#E8001D,#7a0010)">
+        <div class="sc-badge">MARVEL</div>
+        <div class="sc-emoji">🕷️</div>
+        <div class="sc-name">SPIDER-MAN</div>
+        <div class="sc-type">SUPERHERO · MARVEL</div>
+      </div>
+      <div class="sc-info"><div class="sc-title">Spider-Man</div><div class="sc-platform">Marvel Unlimited · Comixology</div></div>
+    </div>
+
+    <div class="series-card" onclick="presearch('Batman')">
+      <div class="sc-cover" style="background:linear-gradient(135deg,#1a1a2e,#000)">
+        <div class="sc-badge">DC</div>
+        <div class="sc-emoji">🦇</div>
+        <div class="sc-name">BATMAN</div>
+        <div class="sc-type">SUPERHERO · DC</div>
+      </div>
+      <div class="sc-info"><div class="sc-title">Batman</div><div class="sc-platform">DC Universe Infinite · Hoopla</div></div>
+    </div>
+
+    <div class="series-card" onclick="presearch('One Piece')">
+      <div class="sc-cover" style="background:linear-gradient(135deg,#003366,#0057B8)">
+        <div class="sc-badge">MANGA</div>
+        <div class="sc-emoji">☠️</div>
+        <div class="sc-name">ONE PIECE</div>
+        <div class="sc-type">SHONEN · MANGA</div>
+      </div>
+      <div class="sc-info"><div class="sc-title">One Piece</div><div class="sc-platform">Manga Plus · VIZ Media</div></div>
+    </div>
+
+    <div class="series-card" onclick="presearch('Naruto')">
+      <div class="sc-cover" style="background:linear-gradient(135deg,#FF6B00,#7a3300)">
+        <div class="sc-badge">MANGA</div>
+        <div class="sc-emoji">🍥</div>
+        <div class="sc-name">NARUTO</div>
+        <div class="sc-type">SHONEN · MANGA</div>
+      </div>
+      <div class="sc-info"><div class="sc-title">Naruto</div><div class="sc-platform">VIZ Media · Shonen Jump</div></div>
+    </div>
+
+    <div class="series-card" onclick="presearch('Jujutsu Kaisen')">
+      <div class="sc-cover" style="background:linear-gradient(135deg,#1a0533,#6B21A8)">
+        <div class="sc-badge">HOT!</div>
+        <div class="sc-emoji">👁️</div>
+        <div class="sc-name">JUJUTSU KAISEN</div>
+        <div class="sc-type">SHONEN · MANGA</div>
+      </div>
+      <div class="sc-info"><div class="sc-title">Jujutsu Kaisen</div><div class="sc-platform">Manga Plus · VIZ</div></div>
+    </div>
+
+    <div class="series-card" onclick="presearch('X-Men')">
+      <div class="sc-cover" style="background:linear-gradient(135deg,#003399,#001166)">
+        <div class="sc-badge">MARVEL</div>
+        <div class="sc-emoji">⚡</div>
+        <div class="sc-name">X-MEN</div>
+        <div class="sc-type">SUPERHERO · MARVEL</div>
+      </div>
+      <div class="sc-info"><div class="sc-title">X-Men</div><div class="sc-platform">Marvel Unlimited · Comixology</div></div>
+    </div>
+
+    <div class="series-card" onclick="presearch('Attack on Titan')">
+      <div class="sc-cover" style="background:linear-gradient(135deg,#4a4a4a,#1a1a1a)">
+        <div class="sc-badge">MANGA</div>
+        <div class="sc-emoji">⚔️</div>
+        <div class="sc-name">ATTACK ON TITAN</div>
+        <div class="sc-type">DARK FANTASY · MANGA</div>
+      </div>
+      <div class="sc-info"><div class="sc-title">Attack on Titan</div><div class="sc-platform">Comixology · Amazon</div></div>
+    </div>
+
+    <div class="series-card" onclick="presearch('My Hero Academia')">
+      <div class="sc-cover" style="background:linear-gradient(135deg,#006600,#003300)">
+        <div class="sc-badge">MANGA</div>
+        <div class="sc-emoji">🦸</div>
+        <div class="sc-name">MY HERO ACADEMIA</div>
+        <div class="sc-type">SHONEN · MANGA</div>
+      </div>
+      <div class="sc-info"><div class="sc-title">My Hero Academia</div><div class="sc-platform">VIZ · Manga Plus</div></div>
+    </div>
+
+    <div class="series-card" onclick="presearch('Wonder Woman')">
+      <div class="sc-cover" style="background:linear-gradient(135deg,#8B0000,#FFD700)">
+        <div class="sc-badge">DC</div>
+        <div class="sc-emoji">🌟</div>
+        <div class="sc-name">WONDER WOMAN</div>
+        <div class="sc-type">SUPERHERO · DC</div>
+      </div>
+      <div class="sc-info"><div class="sc-title">Wonder Woman</div><div class="sc-platform">DC Universe Infinite</div></div>
+    </div>
+
+    <div class="series-card" onclick="presearch('Demon Slayer')">
+      <div class="sc-cover" style="background:linear-gradient(135deg,#8B0000,#330000)">
+        <div class="sc-badge">🔥 HOT</div>
+        <div class="sc-emoji">🗡️</div>
+        <div class="sc-name">DEMON SLAYER</div>
+        <div class="sc-type">SHONEN · MANGA</div>
+      </div>
+      <div class="sc-info"><div class="sc-title">Demon Slayer</div><div class="sc-platform">VIZ · Comixology</div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MANGA SPOTLIGHT -->
+<section class="manga-section" id="manga">
+  <h2 class="section-title">🇯🇵 MANGA SPOTLIGHT</h2>
+  <div class="section-underline"></div>
+  <div class="manga-grid">
+
+    <div class="manga-card">
+      <div class="mc-cover" style="background:linear-gradient(135deg,#003366,#0057B8)">
+        <div style="font-size:5rem">☠️</div>
+        <div class="mc-genre">ADVENTURE · SHONEN</div>
+      </div>
+      <div class="mc-info">
+        <div class="mc-title">ONE PIECE</div>
+        <div class="mc-meta"><span>Eiichiro Oda · 1999–</span><span style="color:var(--green);font-weight:700">FREE</span></div>
+        <a href="https://mangaplus.shueisha.co.jp/titles/100020" target="_blank" class="mc-read">READ ON MANGA PLUS →</a>
+      </div>
+    </div>
+
+    <div class="manga-card">
+      <div class="mc-cover" style="background:linear-gradient(135deg,#1a0533,#6B21A8)">
+        <div style="font-size:5rem">👁️</div>
+        <div class="mc-genre">DARK FANTASY · SHONEN</div>
+      </div>
+      <div class="mc-info">
+        <div class="mc-title">JUJUTSU KAISEN</div>
+        <div class="mc-meta"><span>Gege Akutami · 2018–</span><span style="color:var(--green);font-weight:700">FREE</span></div>
+        <a href="https://mangaplus.shueisha.co.jp/titles/100034" target="_blank" class="mc-read">READ ON MANGA PLUS →</a>
+      </div>
+    </div>
+
+    <div class="manga-card">
+      <div class="mc-cover" style="background:linear-gradient(135deg,#006600,#003300)">
+        <div style="font-size:5rem">🦸</div>
+        <div class="mc-genre">SUPERHERO · SHONEN</div>
+      </div>
+      <div class="mc-info">
+        <div class="mc-title">MY HERO ACADEMIA</div>
+        <div class="mc-meta"><span>Kōhei Horikoshi · 2014–</span><span style="color:var(--green);font-weight:700">FREE</span></div>
+        <a href="https://mangaplus.shueisha.co.jp/titles/100014" target="_blank" class="mc-read">READ ON MANGA PLUS →</a>
+      </div>
+    </div>
+
+    <div class="manga-card">
+      <div class="mc-cover" style="background:linear-gradient(135deg,#FF6B00,#7a3300)">
+        <div style="font-size:5rem">🍥</div>
+        <div class="mc-genre">NINJA · SHONEN</div>
+      </div>
+      <div class="mc-info">
+        <div class="mc-title">NARUTO</div>
+        <div class="mc-meta"><span>Masashi Kishimoto · 1999–2014</span><span style="color:var(--blue);font-weight:700">$1.99/mo</span></div>
+        <a href="https://www.viz.com/read/manga/naruto/product/207" target="_blank" class="mc-read">READ ON VIZ →</a>
+      </div>
+    </div>
+
+    <div class="manga-card">
+      <div class="mc-cover" style="background:linear-gradient(135deg,#4a4a4a,#1a1a1a)">
+        <div style="font-size:5rem">⚔️</div>
+        <div class="mc-genre">DARK FANTASY · SEINEN</div>
+      </div>
+      <div class="mc-info">
+        <div class="mc-title">ATTACK ON TITAN</div>
+        <div class="mc-meta"><span>Hajime Isayama · 2009–2021</span><span style="color:var(--blue);font-weight:700">BUY</span></div>
+        <a href="https://www.amazon.com/s?k=Attack+on+Titan+manga" target="_blank" class="mc-read">READ ON AMAZON →</a>
+      </div>
+    </div>
+
+    <div class="manga-card">
+      <div class="mc-cover" style="background:linear-gradient(135deg,#8B0000,#330000)">
+        <div style="font-size:5rem">🗡️</div>
+        <div class="mc-genre">HISTORICAL · SHONEN</div>
+      </div>
+      <div class="mc-info">
+        <div class="mc-title">DEMON SLAYER</div>
+        <div class="mc-meta"><span>Koyoharu Gotouge · 2016–2020</span><span style="color:var(--blue);font-weight:700">$1.99/mo</span></div>
+        <a href="https://www.viz.com/read/manga/demon-slayer-kimetsu-no-yaiba/product/3862" target="_blank" class="mc-read">READ ON VIZ →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <h2 class="section-title">HOW IT WORKS</h2>
+  <div class="section-underline" style="background:var(--red)"></div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>SEARCH ANY TITLE</h3>
+      <p>Type the comic or manga name in our search box. We handle the rest.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>GET DIRECT LINKS</h3>
+      <p>Instantly see which platforms carry it — free options highlighted first.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>START READING</h3>
+      <p>One click takes you straight to the reading page on the official platform.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">KABOOM! COMICS</div>
+  <div style="color:rgba(255,255,255,.4);font-size:.8rem;letter-spacing:2px">POW · BAM · ZAP · SINCE 1962</div>
+  <div class="footer-links">
+    <a href="https://www.marvel.com/unlimited" target="_blank">Marvel Unlimited</a>
+    <a href="https://www.dcuniverseinfinite.com" target="_blank">DC Universe Infinite</a>
+    <a href="https://mangaplus.shueisha.co.jp" target="_blank">Manga Plus</a>
+    <a href="https://www.viz.com" target="_blank">VIZ Media</a>
+    <a href="https://www.webtoons.com" target="_blank">Webtoon</a>
+    <a href="https://www.hoopladigital.com" target="_blank">Hoopla</a>
+  </div>
+  <div class="footer-copy">© 2026 KABOOM! Comics Hub. We link to official reading platforms. All comics and manga belong to their respective publishers.</div>
+</footer>
+
+<script>
+  // Platform filter
+  function filterPlatforms(cat, el) {
+    document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.platform-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat.includes(cat)) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Pre-fill search from popular series clicks
+  function presearch(title) {
+    document.getElementById('search-input').value = title;
+    document.getElementById('search-section').scrollIntoView({behavior:'smooth'});
+    setTimeout(() => searchComic(), 400);
+  }
+
+  // Enter key support
+  document.getElementById('search-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') searchComic();
+  });
+
+  // AI-powered search using Claude API
+  async function searchComic() {
+    const query = document.getElementById('search-input').value.trim();
+    if (!query) return;
+
+    const loadingEl = document.getElementById('search-loading');
+    const resultEl = document.getElementById('search-result');
+    loadingEl.style.display = 'block';
+    resultEl.style.display = 'none';
+    resultEl.innerHTML = '';
+
+    const prompt = `The user is looking for a comic book or manga called: "${query}"
+
+Your job: Identify what this is and provide direct reading links to the BEST official/legal platforms.
+
+Respond ONLY with a JSON object (no markdown, no backticks), structured exactly like this:
+{
+  "title": "Exact series name",
+  "type": "Marvel Comic / DC Comic / Manga / Webtoon / Indie Comic",
+  "description": "2-sentence description of the series.",
+  "status": "Ongoing / Completed / Hiatus",
+  "platforms": [
+    {
+      "name": "Platform Name",
+      "label": "Short action label e.g. READ FREE, BUY, SUBSCRIBE",
+      "url": "https://exact-direct-url-to-the-series-or-search-page",
+      "note": "e.g. Free latest + first 3 chapters",
+      "style": "marvel|dc|manga|free|webtoon|viz|comixology|default"
+    }
+  ],
+  "tip": "One helpful reading tip for this specific series."
+}
+
+For platforms, use these real URLs:
+- Marvel series → https://www.marvel.com/unlimited (or https://www.marvel.com/comics/series/[id] if known)
+- DC series → https://www.dcuniverseinfinite.com
+- One Piece, Jujutsu Kaisen, MHA, etc. → https://mangaplus.shueisha.co.jp/titles/[id] if known, else https://mangaplus.shueisha.co.jp
+- Naruto, Bleach, Demon Slayer, etc. → https://www.viz.com
+- Shonen Jump titles → https://www.viz.com/shonenjump
+- Any manga → also include https://www.amazon.com/s?k=[title]+manga (URL encode the title)
+- Webtoons → https://www.webtoons.com/en/search?keyword=[title]
+- Hoopla for DC/Marvel → https://www.hoopladigital.com
+- Dark Horse → https://www.darkhorse.com/Comics
+- ComiXology → https://www.amazon.com/kindle-dbs/comics-store/home
+
+Always list FREE options first if they exist. Include 3–5 platforms. If something is obscure, still do your best with the most likely platforms.`;
+
+    try {
+      const response = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "claude-sonnet-4-20250514",
+          max_tokens: 1000,
+          messages: [{ role: "user", content: prompt }]
+        })
+      });
+
+      const data = await response.json();
+      const text = data.content?.map(c => c.text || '').join('') || '';
+      const clean = text.replace(/```json|```/g, '').trim();
+      const result = JSON.parse(clean);
+
+      loadingEl.style.display = 'none';
+      renderResult(result);
+
+    } catch (err) {
+      loadingEl.style.display = 'none';
+      resultEl.style.display = 'block';
+      resultEl.innerHTML = `<div class="result-card"><div class="result-title">⚡ SEARCH ERROR</div><div class="result-desc">Couldn't reach the search engine. Try again in a moment!</div></div>`;
+    }
+  }
+
+  function renderResult(r) {
+    const resultEl = document.getElementById('search-result');
+    resultEl.style.display = 'block';
+
+    const linksHtml = r.platforms.map(p => {
+      const styleMap = {
+        marvel: 'rl-marvel', dc: 'rl-dc', manga: 'rl-manga',
+        free: 'rl-free', webtoon: 'rl-webtoon', viz: 'rl-viz',
+        comixology: 'rl-comixology', default: 'rl-default'
+      };
+      const cls = styleMap[p.style] || 'rl-default';
+      const noteHtml = p.note ? `<span style="font-size:.8rem;opacity:.8;font-family:'Comic Neue',cursive;font-weight:700">(${p.note})</span>` : '';
+      return `<a href="${p.url}" target="_blank" class="result-link ${cls}">${p.label}: ${p.name} ${noteHtml}</a>`;
+    }).join('');
+
+    resultEl.innerHTML = `
+      <div class="result-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem">
+          <div class="result-title">⚡ ${r.title}</div>
+          <div style="font-family:'Bangers',cursive;font-size:1rem;letter-spacing:2px;padding:.2rem .8rem;background:var(--yellow);border:2px solid var(--black)">${r.type} · ${r.status}</div>
+        </div>
+        <p class="result-desc">${r.description}</p>
+        <div class="result-links">${linksHtml}</div>
+        ${r.tip ? `<div style="margin-top:1.2rem;padding:.8rem;border-top:3px dashed var(--black);font-size:.88rem;font-weight:700;color:#444">💡 PRO TIP: ${r.tip}</div>` : ''}
+      </div>
+    `;
+  }
+</script>
+
+</body>
+</html>
